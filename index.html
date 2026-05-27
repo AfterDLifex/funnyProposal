@@ -3,25 +3,40 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Most Important Question of Your Life 💍</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ff6b9d">
+    <title>Will You Marry Me? 💍</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #ff6b9d;
+            --primary-dark: #e91e63;
+            --secondary: #ff8a80;
+            --accent: #ffd54f;
+            --text: #495057;
+            --text-light: #868e96;
+            --glass: rgba(255, 255, 255, 0.92);
+            --shadow: 0 8px 32px rgba(255, 105, 180, 0.25);
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fad0c4 100%);
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            overflow: hidden;
+            justify-content: flex-start;
+            overflow-x: hidden;
             position: relative;
+            padding: 16px;
         }
 
         .floating-hearts {
@@ -32,46 +47,75 @@
             height: 100%;
             pointer-events: none;
             z-index: 0;
+            overflow: hidden;
         }
 
         .heart {
             position: absolute;
-            font-size: 24px;
-            animation: floatUp 8s infinite ease-in;
-            opacity: 0.6;
+            animation: floatUp 10s infinite ease-in;
+            opacity: 0.5;
+            filter: drop-shadow(0 2px 4px rgba(255, 105, 180, 0.3));
         }
 
         @keyframes floatUp {
             0% {
-                transform: translateY(100vh) rotate(0deg);
+                transform: translateY(110vh) rotate(0deg) scale(0.5);
                 opacity: 0;
             }
 
-            10% {
-                opacity: 0.6;
+            15% {
+                opacity: 0.7;
             }
 
-            90% {
-                opacity: 0.6;
+            85% {
+                opacity: 0.7;
             }
 
             100% {
-                transform: translateY(-10vh) rotate(360deg);
+                transform: translateY(-20vh) rotate(360deg) scale(1.2);
                 opacity: 0;
             }
         }
 
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
         .container {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 30px;
-            padding: 50px 40px;
-            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 28px 20px;
+            box-shadow: var(--shadow);
             text-align: center;
-            max-width: 600px;
-            width: 90%;
+            max-width: 560px;
+            width: 100%;
             z-index: 10;
             position: relative;
             animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            margin-top: 6px;
         }
 
         @keyframes popIn {
@@ -87,10 +131,11 @@
         }
 
         .ring-emoji {
-            font-size: 80px;
+            font-size: 64px;
             display: block;
-            margin-bottom: 20px;
-            animation: bounce 2s infinite;
+            margin-bottom: 12px;
+            animation: bounce 2s infinite, glow 2s infinite alternate;
+            filter: drop-shadow(0 4px 12px rgba(255, 107, 157, 0.4));
         }
 
         @keyframes bounce {
@@ -101,59 +146,365 @@
             }
 
             50% {
-                transform: translateY(-20px);
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 4px 12px rgba(255, 107, 157, 0.4));
+            }
+
+            to {
+                filter: drop-shadow(0 8px 24px rgba(255, 107, 157, 0.8));
             }
         }
 
         h1 {
-            color: #d63384;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            color: var(--primary-dark);
+            font-size: clamp(1.5rem, 5vw, 2.3rem);
+            margin-bottom: 6px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.08);
+            line-height: 1.2;
         }
 
         .subtitle {
-            color: #6c757d;
-            font-size: 1.1em;
-            margin-bottom: 30px;
+            color: var(--text-light);
+            font-size: clamp(0.85rem, 3vw, 1.05rem);
+            margin-bottom: 16px;
             font-style: italic;
         }
 
         .question {
-            font-size: 1.8em;
-            color: #495057;
-            margin-bottom: 40px;
+            font-size: clamp(1.2rem, 4vw, 1.7rem);
+            color: var(--text);
+            margin-bottom: 20px;
             font-weight: 600;
+            line-height: 1.4;
         }
 
-        .buttons {
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            align-items: center;
-            min-height: 80px;
-            position: relative;
+        .question small {
+            font-size: 0.6em;
+            color: var(--text-light);
+            display: block;
+            margin-top: 6px;
+        }
+
+        /* ===== SETUP SCREEN ===== */
+        .setup-screen {
+            text-align: left;
+        }
+
+        .setup-screen h2 {
+            text-align: center;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: clamp(1.3rem, 4vw, 1.6rem);
+        }
+
+        .setup-screen .setup-desc {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.15);
+        }
+
+        .form-group textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+
+        .form-hint {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        .memory-inputs {
+            display: grid;
+            gap: 10px;
         }
 
         .btn {
-            padding: 15px 40px;
-            font-size: 1.3em;
+            padding: 14px 32px;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
             border: none;
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s ease;
             font-weight: bold;
             position: relative;
+            min-height: 48px;
+            min-width: 120px;
+            touch-action: manipulation;
+            -webkit-touch-callout: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            box-shadow: 0 5px 20px rgba(238, 90, 111, 0.4);
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:active {
+            transform: scale(1.03);
+            box-shadow: 0 8px 30px rgba(238, 90, 111, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+            box-shadow: 0 5px 20px rgba(108, 92, 231, 0.3);
+            font-size: 0.9rem;
+            padding: 10px 24px;
+            margin-top: 8px;
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:active {
+            transform: scale(1.03);
+        }
+
+        .btn-small {
+            font-size: 0.8rem;
+            padding: 8px 18px;
+            min-height: 36px;
+        }
+
+        /* ===== MEMORY SECTION ===== */
+        .memory-section {
+            margin: 16px 0;
+            padding: 14px;
+            background: linear-gradient(135deg, rgba(255, 154, 158, 0.08), rgba(250, 208, 196, 0.08));
+            border-radius: 16px;
+            border: 1px solid rgba(255, 154, 158, 0.15);
+        }
+
+        .memory-title {
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .memory-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-left: 3px solid var(--primary);
+            animation: slideIn 0.5s ease forwards;
+            opacity: 0;
+            transform: translateX(-15px);
+        }
+
+        .memory-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .memory-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .memory-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .memory-card:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .memory-card .emoji {
+            font-size: 1.3rem;
+            margin-right: 8px;
+            float: left;
+        }
+
+        .memory-card p {
+            font-size: 0.82rem;
+            color: var(--text);
+            line-height: 1.5;
+            overflow: hidden;
+        }
+
+        .memory-card .date {
+            font-size: 0.68rem;
+            color: var(--text-light);
+            margin-top: 3px;
+            font-style: italic;
+        }
+
+        /* ===== COMPLIMENT BOX ===== */
+        .compliment-box {
+            margin: 14px 0;
+            padding: 12px;
+            background: linear-gradient(135deg, #fff5f5, #fff0f3);
+            border-radius: 16px;
+            border: 2px dashed var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .compliment-box:active {
+            transform: scale(0.97);
+        }
+
+        .compliment-box .label {
+            font-size: 0.7rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .compliment-box .text {
+            font-size: clamp(0.85rem, 3vw, 1rem);
+            color: var(--text);
+            font-weight: 500;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s ease;
+        }
+
+        .compliment-box .hint {
+            font-size: 0.65rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* ===== LOVE METER ===== */
+        .love-meter {
+            margin: 12px 0;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+        }
+
+        .love-meter-label {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .love-meter-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .love-meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            width: 5%;
+            position: relative;
+        }
+
+        .love-meter-fill::after {
+            content: '💕';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: translateY(-50%) scale(1);
+            }
+
+            50% {
+                transform: translateY(-50%) scale(1.3);
+            }
+        }
+
+        /* ===== BUTTONS ===== */
+        .buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            min-height: 60px;
+            position: relative;
+            margin-top: 8px;
+            flex-wrap: wrap;
         }
 
         .btn-yes {
             background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
             color: white;
             box-shadow: 0 5px 20px rgba(238, 90, 111, 0.4);
+            z-index: 5;
         }
 
-        .btn-yes:hover {
-            transform: scale(1.1);
+        .btn-yes:hover,
+        .btn-yes:active {
+            transform: scale(1.08);
             box-shadow: 0 8px 30px rgba(238, 90, 111, 0.6);
         }
 
@@ -162,29 +513,34 @@
             color: white;
             box-shadow: 0 5px 20px rgba(134, 142, 150, 0.4);
             position: absolute;
-            transition: all 0.15s ease-out;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 10;
+            touch-action: none;
         }
 
-        .btn-no:hover {
+        .btn-no:hover,
+        .btn-no:active {
             background: linear-gradient(135deg, #fa5252, #e03131);
         }
 
+        /* ===== EXCUSE BUBBLE ===== */
         .excuse-bubble {
             position: fixed;
             background: #fff;
-            border: 2px solid #ff6b6b;
+            border: 2px solid var(--primary);
             border-radius: 20px;
-            padding: 12px 20px;
-            font-size: 0.95em;
-            color: #495057;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            padding: 10px 16px;
+            font-size: clamp(0.75rem, 3vw, 0.9rem);
+            color: var(--text);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
             pointer-events: none;
             opacity: 0;
-            transform: translateY(10px);
-            transition: all 0.3s ease;
+            transform: translateY(10px) scale(0.9);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             z-index: 100;
-            max-width: 250px;
+            max-width: 260px;
             text-align: center;
+            font-weight: 500;
         }
 
         .excuse-bubble::after {
@@ -195,14 +551,107 @@
             transform: translateX(-50%);
             border-width: 10px 10px 0;
             border-style: solid;
-            border-color: #ff6b6b transparent transparent transparent;
+            border-color: var(--primary) transparent transparent transparent;
         }
 
         .excuse-bubble.show {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
 
+        /* ===== PLEA COUNTER ===== */
+        .plea-counter {
+            margin-top: 14px;
+            color: var(--text-light);
+            font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+        }
+
+        .plea-counter span {
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+
+        /* ===== LOVE NOTE ===== */
+        .love-note {
+            margin-top: 14px;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(255, 154, 158, 0.08));
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            font-size: 0.8rem;
+            color: var(--text);
+            font-style: italic;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .love-note.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* ===== SWEAT & REACTIONS ===== */
+        .sweat-drop {
+            position: fixed;
+            font-size: 22px;
+            animation: sweatDrop 1s ease-out forwards;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        @keyframes sweatDrop {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(40px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .mini-reaction {
+            position: fixed;
+            font-size: 18px;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatAway 1.5s ease-out forwards;
+        }
+
+        @keyframes floatAway {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-60px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* ===== CELEBRATION ===== */
         .celebration {
             display: none;
             position: fixed;
@@ -214,8 +663,10 @@
             z-index: 1000;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             text-align: center;
+            padding: 24px 16px;
+            overflow-y: auto;
         }
 
         .celebration.active {
@@ -234,20 +685,44 @@
         }
 
         .celebration h2 {
-            font-size: 3em;
-            color: #d63384;
-            margin-bottom: 20px;
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            14% {
+                transform: scale(1.1);
+            }
+
+            28% {
+                transform: scale(1);
+            }
+
+            42% {
+                transform: scale(1.1);
+            }
         }
 
         .celebration p {
-            font-size: 1.3em;
-            color: #6c757d;
-            margin-bottom: 30px;
+            font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+            color: var(--text-light);
+            margin-bottom: 16px;
+            line-height: 1.6;
+            max-width: 500px;
         }
 
         .dance-emoji {
-            font-size: 100px;
+            font-size: clamp(50px, 12vw, 90px);
             animation: dance 1s infinite alternate;
+            margin-bottom: 12px;
         }
 
         @keyframes dance {
@@ -260,6 +735,171 @@
             }
         }
 
+        .celebration-details {
+            background: linear-gradient(135deg, #fff5f5, #fff0f3);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin: 8px 0 16px;
+            border: 2px solid var(--primary);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .celebration-details p {
+            font-size: clamp(0.8rem, 3vw, 0.95rem);
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        .celebration-details p:last-child {
+            margin-bottom: 0;
+        }
+
+        .promise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin: 14px 0;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .promise-card {
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 154, 158, 0.15);
+        }
+
+        .promise-card .icon {
+            font-size: 1.6rem;
+            margin-bottom: 3px;
+        }
+
+        .promise-card .text {
+            font-size: 0.7rem;
+            color: var(--text);
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 16px;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            animation: bounce 2s infinite;
+        }
+
+        /* ===== HISTORY SCREEN ===== */
+        .history-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 16px;
+            overflow-y: auto;
+        }
+
+        .history-screen.active {
+            display: flex;
+        }
+
+        .history-screen h2 {
+            color: var(--primary-dark);
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            margin-bottom: 8px;
+        }
+
+        .history-screen .history-desc {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .history-list {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .history-item {
+            background: white;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            border-left: 4px solid var(--primary);
+            text-align: left;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .history-item.yes-answer {
+            border-left-color: #34d399;
+        }
+
+        .history-item.no-answer {
+            border-left-color: #fa5252;
+        }
+
+        .history-item .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .history-item .history-names {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .history-item .history-answer {
+            font-size: 1.3rem;
+        }
+
+        .history-item .history-time {
+            font-size: 0.7rem;
+            color: var(--text-light);
+        }
+
+        .history-item .history-dodges {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .history-empty {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            padding: 40px 20px;
+        }
+
+        .history-empty .emoji {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ===== CONFETTI & FIREWORKS ===== */
         .confetti {
             position: fixed;
             width: 10px;
@@ -281,53 +921,111 @@
             }
         }
 
-        .plea-counter {
-            margin-top: 20px;
-            color: #868e96;
-            font-size: 0.9em;
-        }
-
-        .plea-counter span {
-            color: #d63384;
-            font-weight: bold;
-        }
-
-        .sweat-drop {
-            position: absolute;
-            font-size: 30px;
-            animation: sweatDrop 1s ease-out forwards;
+        .firework {
+            position: fixed;
             pointer-events: none;
+            z-index: 1002;
         }
 
-        @keyframes sweatDrop {
+        .firework-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: fireworkExplode 1s ease-out forwards;
+        }
+
+        @keyframes fireworkExplode {
             0% {
-                transform: translateY(0);
+                transform: translate(0, 0) scale(1);
                 opacity: 1;
             }
 
             100% {
-                transform: translateY(30px);
+                transform: translate(var(--tx), var(--ty)) scale(0);
                 opacity: 0;
             }
         }
 
+        /* ===== PHOTO PLACEHOLDER ===== */
+        .photo-placeholder {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            box-shadow: 0 4px 16px rgba(255, 107, 157, 0.3);
+            border: 4px solid white;
+        }
+
+        /* ===== RESPONSIVE ===== */
         @media (max-width: 480px) {
-            h1 {
-                font-size: 1.8em;
-            }
-
-            .question {
-                font-size: 1.3em;
-            }
-
-            .btn {
-                padding: 12px 30px;
-                font-size: 1.1em;
+            body {
+                padding: 12px;
             }
 
             .container {
-                padding: 30px 20px;
+                padding: 22px 16px;
+                border-radius: 20px;
             }
+
+            .btn {
+                padding: 12px 28px;
+                min-height: 46px;
+                min-width: 100px;
+            }
+
+            .memory-card {
+                padding: 10px;
+            }
+
+            .promise-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+
+            .promise-card {
+                padding: 8px;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 10px 12px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                padding: 18px 14px;
+            }
+
+            .buttons {
+                gap: 10px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 36px 32px;
+            }
+
+            .promise-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Utility */
+        .hidden {
+            display: none !important;
         }
     </style>
     <base target="_blank">
@@ -336,212 +1034,792 @@
 <body>
     <div class="floating-hearts" id="hearts"></div>
 
-    <div class="container" id="mainContainer">
+    <!-- ===== SETUP SCREEN ===== -->
+    <div class="container" id="setupContainer">
         <span class="ring-emoji">💍</span>
-        <h1>Hey You!</h1>
-        <p class="subtitle">(Yes, you. No, don't look behind you.)</p>
-        <p class="question">Will you marry me?<br><small style="font-size:0.6em;color:#868e96;">(Please say yes, my mom
-                is watching)</small></p>
+        <div class="setup-screen">
+            <h2>Let's Make This Personal ✨</h2>
+            <p class="setup-desc">
+                Fill in your details below to create a proposal that's uniquely yours.
+                Add real memories — the funnier and sweeter, the better!
+            </p>
 
+            <div class="form-group">
+                <label>💑 Your Name (The One Proposing)</label>
+                <input type="text" id="proposerName" placeholder="e.g., Alex" maxlength="30">
+            </div>
+
+            <div class="form-group">
+                <label>💍 Their Name (The Lucky One)</label>
+                <input type="text" id="proposeeName" placeholder="e.g., Sarah" maxlength="30">
+            </div>
+
+            <div class="memory-inputs">
+                <div class="form-group">
+                    <label>📖 Memory #1 — How You Met</label>
+                    <textarea id="memory1"
+                        placeholder="e.g., We met at a coffee shop where I spilled my latte on her shoes. She laughed instead of getting mad. I knew then..."></textarea>
+                    <div class="form-hint">Make it real. Make it yours.</div>
+                </div>
+
+                <div class="form-group">
+                    <label>🎬 Memory #2 — A Funny Moment</label>
+                    <textarea id="memory2"
+                        placeholder="e.g., The time she tried to cook dinner and set off the smoke alarm. We ended up eating cereal on the floor and it was perfect."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>🌟 Memory #3 — When You Knew</label>
+                    <textarea id="memory3"
+                        placeholder="e.g., When she stayed up all night helping me finish a project, even though she had work at 6am. Selfless. Beautiful. Mine."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>💕 Memory #4 — Inside Joke / Quirk</label>
+                    <textarea id="memory4"
+                        placeholder="e.g., She calls me 'potato' because I once fell asleep on the couch with a chip in my hand. I call her 'noodle' because she can't sit straight. We're a full meal."></textarea>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="startProposal()">
+                Create My Proposal 💌
+            </button>
+
+            <button class="btn btn-secondary btn-small" onclick="loadSavedData()">
+                🔄 Load Last Saved
+            </button>
+
+            <button class="btn btn-secondary btn-small" onclick="showHistory()">
+                📜 View Proposal History
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== MAIN PROPOSAL SCREEN ===== -->
+    <div class="container hidden" id="mainContainer">
+        <span class="ring-emoji">💍</span>
+        <h1 id="greeting">Hey Beautiful! ✨</h1>
+        <p class="subtitle" id="subtitle">(Yes, you. The one who stole my heart and my fries 🍟)</p>
+
+        <p class="question" id="questionText">
+            Will you marry me?<br>
+            <small>(Please say yes, my mom already picked a wedding date 📅)</small>
+        </p>
+
+        <!-- Memory Section -->
+        <div class="memory-section" id="memorySection">
+            <div class="memory-title">📖 Our Story So Far...</div>
+            <div id="memoryCards"></div>
+        </div>
+
+        <!-- Compliment Generator -->
+        <div class="compliment-box" id="complimentBox" onclick="newCompliment()">
+            <div class="label">💝 Daily Dose of Truth</div>
+            <div class="text" id="complimentText">Tap here to reveal why you're absolutely perfect ✨</div>
+            <div class="hint">(Keep tapping! There are 50+ reasons)</div>
+        </div>
+
+        <!-- Love Meter -->
+        <div class="love-meter">
+            <div class="love-meter-label">💖 How Much I Love You (Resistance is Futile Edition)</div>
+            <div class="love-meter-bar">
+                <div class="love-meter-fill" id="loveMeter"></div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
         <div class="buttons" id="buttonArea">
             <button class="btn btn-yes" id="yesBtn" onclick="sayYes()">YES! 💖</button>
-            <button class="btn btn-no" id="noBtn" onmouseenter="dodgeNo(event)" onclick="dodgeNo(event)">No...
-                💔</button>
+            <button class="btn btn-no" id="noBtn" onmouseenter="dodgeNo(event)" ontouchstart="handleTouchNo(event)"
+                onclick="dodgeNo(event)">No... 💔</button>
         </div>
 
         <div class="plea-counter">
-            Attempts to say No: <span id="dodgeCount">0</span> 😰
+            Attempts to Escape: <span id="dodgeCount">0</span> 😰<br>
+            <small id="pleaText" style="color: var(--text-light);">The "No" button is feeling nervous...</small>
+        </div>
+
+        <div class="love-note" id="loveNote">
+            📝 <strong>Secret Note:</strong> Even if you somehow click "No" (impossible, but hypothetically), I'd just
+            ask again tomorrow. And the day after. And the day after that. I'm very patient. And stubborn. Mostly
+            stubborn. 💪
+        </div>
+
+        <div style="margin-top: 14px;">
+            <button class="btn btn-secondary btn-small" onclick="showHistory()">
+                📜 Proposal History
+            </button>
+            <button class="btn btn-secondary btn-small" onclick="backToSetup()">
+                ✏️ Edit Details
+            </button>
         </div>
     </div>
 
     <div class="excuse-bubble" id="excuseBubble"></div>
 
+    <!-- ===== CELEBRATION OVERLAY ===== -->
     <div class="celebration" id="celebration">
         <div class="dance-emoji">🥳💃🕺🎉</div>
-        <h2>SHE SAID YES! (Or he. Or they.)</h2>
-        <p>Best decision since sliced bread was invented! 🍞<br>
-            Your future self is already regretting this. Just kidding! (Not really)</p>
-        <p style="font-size:1em;color:#868e96;margin-top:20px;">
-            📅 Wedding Date: When you finally finish this project<br>
-            🏠 Honeymoon: The fridge<br>
-            💰 Budget: Whatever is in your couch cushions
+        <div class="photo-placeholder">👰‍♀️</div>
+        <h2 id="celebrationTitle">SHE SAID YES!</h2>
+        <p id="celebrationMsg">
+            Best decision since sliced bread was invented! 🍞<br>
+            Your future self is already celebrating. (And slightly terrified. But mostly celebrating!)
         </p>
-        <button class="btn btn-yes" onclick="location.reload()" style="margin-top:30px;">Propose Again (For
-            Fun)</button>
+
+        <div class="celebration-details">
+            <p id="detailDate">📅 Wedding Date: When you finally stop saying "I need to think about it"</p>
+            <p>🏠 Honeymoon: Anywhere you want (my wallet is crying already)</p>
+            <p>💰 Budget: Whatever is in your couch cushions + my dignity</p>
+            <p>🎁 Dowry: Unlimited foot rubs and "you're right" coupons</p>
+        </div>
+
+        <div class="promise-grid">
+            <div class="promise-card">
+                <div class="icon">☕</div>
+                <div class="text">Morning coffee ready before you open your eyes</div>
+            </div>
+            <div class="promise-card">
+                <div class="icon">🍫</div>
+                <div class="text">Emergency chocolate stash always stocked</div>
+            </div>
+            <div class="promise-card">
+                <div class="icon">🛍️</div>
+                <div class="text">Shopping bag carrier & opinion giver</div>
+            </div>
+            <div class="promise-card">
+                <div class="icon">🎬</div>
+                <div class="text">Rom-com marathon partner (no complaints)</div>
+            </div>
+            <div class="promise-card">
+                <div class="icon">🍕</div>
+                <div class="text">Pizza crust eater so you don't have to</div>
+            </div>
+            <div class="promise-card">
+                <div class="icon">🤗</div>
+                <div class="text">Hug dispenser available 24/7</div>
+            </div>
+            <div class="promise-card">
+                <div class="icon">📱</div>
+                <div class="text">Replies to texts in under 30 seconds</div>
+            </div>
+            <div class="promise-card">
+                <div class="icon">🧸</div>
+                <div class="text">Professional spider killer & noise investigator</div>
+            </div>
+        </div>
+
+        <p style="margin-top: 14px; font-size: 0.85rem; color: var(--text-light);">
+            <em>"I promise to annoy you for the rest of your life, but in the cutest way possible."</em> 💕
+        </p>
+
+        <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; justify-content: center;">
+            <button class="btn btn-yes" onclick="location.reload()">Propose Again 🔄</button>
+            <button class="btn btn-secondary" onclick="showHistory()">View History 📜</button>
+        </div>
+        <div class="scroll-hint">Scroll for more love ↓</div>
+    </div>
+
+    <!-- ===== HISTORY SCREEN ===== -->
+    <div class="history-screen" id="historyScreen">
+        <span class="ring-emoji" style="font-size: 48px; margin-bottom: 8px;">📜</span>
+        <h2>Proposal History</h2>
+        <p class="history-desc">Every attempt, every dodge, every heart captured 💕</p>
+
+        <div class="history-list" id="historyList"></div>
+
+        <div class="history-actions">
+            <button class="btn btn-primary btn-small" onclick="closeHistory()">Back to Proposal 💍</button>
+            <button class="btn btn-secondary btn-small" onclick="clearHistory()">🗑️ Clear All History</button>
+        </div>
     </div>
 
     <script>
-        // Generate floating background hearts
-        const heartsContainer = document.getElementById('hearts');
-        const heartEmojis = ['💕', '💖', '💗', '💓', '💝', '❤️', '😍', '🥰'];
+        // ===== DATA STORAGE =====
+        const STORAGE_KEYS = {
+            PROPOSAL_DATA: 'proposal_data_v1',
+            HISTORY: 'proposal_history_v1',
+            SETUP: 'proposal_setup_v1'
+        };
 
-        for (let i = 0; i < 20; i++) {
+        let currentData = {
+            proposerName: '',
+            proposeeName: '',
+            memories: [],
+            dodgeCount: 0,
+            startTime: null,
+            answer: null,
+            answerTime: null
+        };
+
+        function saveSetup() {
+            const setup = {
+                proposerName: document.getElementById('proposerName').value.trim(),
+                proposeeName: document.getElementById('proposeeName').value.trim(),
+                memories: [
+                    document.getElementById('memory1').value.trim(),
+                    document.getElementById('memory2').value.trim(),
+                    document.getElementById('memory3').value.trim(),
+                    document.getElementById('memory4').value.trim()
+                ]
+            };
+            localStorage.setItem(STORAGE_KEYS.SETUP, JSON.stringify(setup));
+        }
+
+        function loadSetup() {
+            const saved = localStorage.getItem(STORAGE_KEYS.SETUP);
+            if (saved) {
+                const setup = JSON.parse(saved);
+                document.getElementById('proposerName').value = setup.proposerName || '';
+                document.getElementById('proposeeName').value = setup.proposeeName || '';
+                if (setup.memories) {
+                    document.getElementById('memory1').value = setup.memories[0] || '';
+                    document.getElementById('memory2').value = setup.memories[1] || '';
+                    document.getElementById('memory3').value = setup.memories[2] || '';
+                    document.getElementById('memory4').value = setup.memories[3] || '';
+                }
+                return true;
+            }
+            return false;
+        }
+
+        function saveHistory() {
+            if (!currentData.answer) return;
+
+            const history = getHistory();
+            const entry = {
+                id: Date.now(),
+                proposerName: currentData.proposerName || 'Anonymous',
+                proposeeName: currentData.proposeeName || 'Someone Special',
+                answer: currentData.answer,
+                dodgeCount: currentData.dodgeCount,
+                startTime: currentData.startTime,
+                answerTime: currentData.answerTime,
+                duration: currentData.answerTime - currentData.startTime
+            };
+            history.unshift(entry);
+            localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history));
+        }
+
+        function getHistory() {
+            const saved = localStorage.getItem(STORAGE_KEYS.HISTORY);
+            return saved ? JSON.parse(saved) : [];
+        }
+
+        function clearHistory() {
+            if (confirm('Are you sure you want to delete all proposal history? This cannot be undone! 💔')) {
+                localStorage.removeItem(STORAGE_KEYS.HISTORY);
+                renderHistory();
+            }
+        }
+
+        // ===== SETUP & NAVIGATION =====
+        function startProposal() {
+            const proposer = document.getElementById('proposerName').value.trim() || 'Me';
+            const proposee = document.getElementById('proposeeName').value.trim() || 'You';
+            const memories = [
+                document.getElementById('memory1').value.trim(),
+                document.getElementById('memory2').value.trim(),
+                document.getElementById('memory3').value.trim(),
+                document.getElementById('memory4').value.trim()
+            ];
+
+            if (!proposee || memories.every(m => !m)) {
+                alert('Please at least enter their name and one memory to make this special! 💕');
+                return;
+            }
+
+            saveSetup();
+
+            currentData = {
+                proposerName: proposer,
+                proposeeName: proposee,
+                memories: memories,
+                dodgeCount: 0,
+                startTime: Date.now(),
+                answer: null,
+                answerTime: null
+            };
+
+            // Populate the proposal screen
+            document.getElementById('greeting').textContent = `Hey ${proposee}! ✨`;
+            document.getElementById('subtitle').textContent = `(Yes, you. The one ${proposer} can't stop thinking about)`;
+            document.getElementById('questionText').innerHTML =
+                `Will you marry ${proposer === 'Me' ? 'me' : proposer}?<br>` +
+                `<small>(Please say yes, ${proposer} already picked a wedding date 📅)</small>`;
+            document.getElementById('celebrationTitle').textContent = `${proposee.toUpperCase()} SAID YES!`;
+            document.getElementById('detailDate').textContent =
+                `📅 Wedding Date: When ${proposee} finally stops saying "I need to think about it"`;
+
+            // Build memory cards
+            const memoryEmojis = ['☕', '🎬', '🌟', '💕'];
+            const memoryLabels = ['How We Met', 'A Funny Moment', 'When I Knew', 'Our Little Thing'];
+            const memoryCards = document.getElementById('memoryCards');
+            memoryCards.innerHTML = '';
+
+            memories.forEach((mem, i) => {
+                if (!mem) return;
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.style.animationDelay = (0.1 + i * 0.1) + 's';
+                card.innerHTML = `
+                    <span class="emoji">${memoryEmojis[i]}</span>
+                    <p><strong>${memoryLabels[i]}</strong><br>${mem}</p>
+                `;
+                memoryCards.appendChild(card);
+            });
+
+            // Switch screens
+            document.getElementById('setupContainer').classList.add('hidden');
+            document.getElementById('mainContainer').classList.remove('hidden');
+            document.getElementById('mainContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function loadSavedData() {
+            if (loadSetup()) {
+                alert('Saved details loaded! Tap "Create My Proposal" when ready 💌');
+            } else {
+                alert('No saved data found. Fill in the details fresh! ✨');
+            }
+        }
+
+        function backToSetup() {
+            document.getElementById('mainContainer').classList.add('hidden');
+            document.getElementById('setupContainer').classList.remove('hidden');
+            document.getElementById('setupContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== HISTORY SCREEN =====
+        function showHistory() {
+            renderHistory();
+            document.getElementById('historyScreen').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeHistory() {
+            document.getElementById('historyScreen').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function renderHistory() {
+            const history = getHistory();
+            const list = document.getElementById('historyList');
+
+            if (history.length === 0) {
+                list.innerHTML = `
+                    <div class="history-empty">
+                        <span class="emoji">💭</span>
+                        <p>No proposals yet! Go make some memories happen 💕</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = history.map(entry => {
+                const date = new Date(entry.answerTime || entry.startTime);
+                const dateStr = date.toLocaleDateString() + ' at ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const duration = entry.duration ? Math.round(entry.duration / 1000) + 's' : 'N/A';
+                const isYes = entry.answer === 'yes';
+
+                return `
+                    <div class="history-item ${isYes ? 'yes-answer' : 'no-answer'}">
+                        <div class="history-header">
+                            <span class="history-names">${entry.proposerName} → ${entry.proposeeName}</span>
+                            <span class="history-answer">${isYes ? '💍 YES!' : '💔 No'}</span>
+                        </div>
+                        <div class="history-time">📅 ${dateStr} • ⏱️ Took ${duration}</div>
+                        <div class="history-dodges">🏃 ${entry.dodgeCount} escape attempts foiled</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===== BACKGROUND SYSTEM =====
+        const heartsContainer = document.getElementById('hearts');
+        const heartEmojis = ['💕', '💖', '💗', '💓', '💝', '❤️', '😍', '🥰', '💘', '💞'];
+
+        function createHeart() {
             const heart = document.createElement('div');
             heart.className = 'heart';
             heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
             heart.style.left = Math.random() * 100 + '%';
-            heart.style.animationDuration = (5 + Math.random() * 5) + 's';
-            heart.style.animationDelay = Math.random() * 5 + 's';
-            heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+            heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            heart.style.fontSize = (14 + Math.random() * 30) + 'px';
             heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 12000);
         }
 
+        for (let i = 0; i < 15; i++) createHeart();
+        setInterval(createHeart, 800);
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            heartsContainer.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 3000);
+        }
+        setInterval(createSparkle, 500);
+
+        // ===== COMPLIMENT SYSTEM =====
+        const compliments = [
+            "Your smile is the only sunshine I need on a rainy day ☀️",
+            "You make sweatpants look like haute couture 👑",
+            "Your laugh is my favorite song, and I play it on repeat 🎵",
+            "You're the reason I believe in magic (and also why I'm broke) ✨",
+            "Your eyes sparkle brighter than my future — and that's saying something 👀✨",
+            "You're so pretty, even my phone autocorrects 'good' to 'goddess' 📱",
+            "Your hugs should be patented as a medical treatment 🤗",
+            "You're the only person I'd share my fries with. That's real love 🍟",
+            "Your voice is sweeter than the dessert I forgot to order because I was staring at you 🍰",
+            "You're so beautiful, flowers get jealous when you walk by 🌸",
+            "Your sense of humor is 90% of why I put up with your snoring 😴",
+            "You're the human equivalent of a warm blanket on a cold day 🛋️",
+            "Your kindness makes me want to be a better person (no pressure though) 💪",
+            "You're so cute, puppies ask YOU for belly rubs 🐶",
+            "Your intelligence is scary — mostly because you use it to win every argument 🧠",
+            "You're the only notification I never swipe away 📲",
+            "Your presence makes my WiFi signal stronger (scientifically unproven but true) 📶",
+            "You're so amazing, my mom already loves you more than me 👩‍👧",
+            "Your dance moves are... unique. And I love every awkward step 💃",
+            "You're the reason I check my phone 47 times an hour 📱",
+            "Your cooking is... an adventure. And I'm willing to risk food poisoning for you 🍳",
+            "You're so special, I deleted my dating apps the day I met you (okay, a week after) 📱",
+            "Your sleepy face is my favorite masterpiece 🎨",
+            "You're the only person whose bad mood makes me want to hug you harder 🫂",
+            "Your sneezes are adorable. Yes, even the violent ones 🤧",
+            "You're so perfect, my ex is probably crying right now 😭",
+            "Your morning hair is a work of abstract art 🎭",
+            "You're the plot twist my life needed (the good kind) 📖",
+            "Your voice memos are my ASMR — even when you're complaining about traffic 🚗",
+            "You're so pretty, mirrors probably practice their reflection for you 🪞",
+            "Your stubbornness is... character building. For me. Mostly. 😤",
+            "You're the only person I'd let steal my hoodies (and I want them back... eventually) 👕",
+            "Your bedtime stories (about your day) are my favorite podcast 🎧",
+            "You're so cute, emojis were probably invented to describe you 😍",
+            "Your 'I'm fine' face needs work, but I love decoding it anyway 🔍",
+            "You're my favorite notification, my favorite call, my favorite everything 📞",
+            "Your ability to find the one thing I did wrong in a sea of rights is... impressive 🕵️",
+            "You're so warm, penguins would migrate to you 🐧",
+            "Your 'just 5 more minutes' in bed is the cutest lie I believe every morning 🛏️",
+            "You're the reason I stopped believing 'love is blind' — because you're clearly gorgeous 👁️",
+            "Your playlist taste is questionable, but I'll suffer through it for you 🎵",
+            "You're so precious, I get anxiety when you cross the street alone 🚸",
+            "Your 'I woke up like this' look is unfair to the rest of humanity 😤",
+            "You're the only person whose name makes my heart do a somersault 🤸",
+            "Your ability to spend 2 hours in a store and buy nothing is a superpower 🛍️",
+            "You're so lovely, even my grumpy neighbor smiles when you wave 👋",
+            "Your 'hangry' phase is terrifying and weirdly endearing 🍔",
+            "You're the bookmark in the story of my life (cheesy but true) 📚",
+            "Your name in my contacts has more emojis than letters 💕📱",
+            "You're so perfect, I sometimes pinch myself to check if I'm dreaming 🤏",
+            "Your 'I told you so' face is annoying but adorable 😏",
+            "You're the only adventure I never want to end 🗺️"
+        ];
+
+        let complimentIndex = 0;
+        const complimentText = document.getElementById('complimentText');
+
+        function newCompliment() {
+            complimentText.style.opacity = '0';
+            setTimeout(() => {
+                complimentText.textContent = compliments[complimentIndex % compliments.length];
+                complimentText.style.opacity = '1';
+                complimentIndex++;
+
+                const rect = document.getElementById('complimentBox').getBoundingClientRect();
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'mini-reaction';
+                        heart.textContent = ['💖', '✨', '💕'][i];
+                        heart.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 60) + 'px';
+                        heart.style.top = (rect.top + (Math.random() - 0.5) * 30) + 'px';
+                        document.body.appendChild(heart);
+                        setTimeout(() => heart.remove(), 1500);
+                    }, i * 100);
+                }
+            }, 200);
+        }
+
+        // ===== EXCUSE & DODGE SYSTEM =====
         const excuses = [
-            "My cat said no 🐱",
-            "I need to check my horoscope first 🔮",
-            "My WiFi is too slow for commitment 📶",
-            "My plants need me more 🌱",
-            "I'm still recovering from 2020 📅",
-            "My therapist said 'not yet' 🛋️",
-            "I promised my fridge I'd stay single 🧊",
-            "My Netflix queue is too long 📺",
-            "I'm in a committed relationship with pizza 🍕",
-            "My sleep schedule can't handle this 😴",
-            "My ex is my alarm clock, it's complicated ⏰",
-            "I need to ask my mom... I'm 35 but still 👩",
-            "My goldfish looked at me weird 🐠",
-            "Mercury is in retrograde, try again later 🪐",
-            "My coffee hasn't kicked in yet ☕",
-            "I'm saving myself for a zombie apocalypse partner 🧟",
-            "My bank account said 'absolutely not' 💸",
-            "I swiped left on commitment 📱",
-            "My spirit animal is a commitment-phobe 🦋",
-            "I need to finish this anime first 🎌",
-            "My Roomba is my current soulmate 🤖",
-            "I'm already married... to my career 💼",
-            "My plants would be jealous 🌿",
-            "I said 'maybe' to a different popup earlier 💻",
-            "My star sign is 'unavailable' ♈",
-            "I'm in an open relationship with my bed 🛏️",
-            "My fridge magnets voted against it 🧲",
-            "I need to consult my Magic 8-Ball 🎱",
-            "My shadow said it's not ready 👤",
-            "I'm still waiting for my Hogwarts letter 🦉",
-            "My Spotify playlist is my true love 🎵",
-            "I said I'd marry my student loans first 📚",
-            "My houseplant collection is too demanding 🪴",
-            "I'm emotionally unavailable until after brunch 🥞",
-            "My Uber rating is higher than my relationship potential 🚗",
-            "I need to see how this season of my life ends first 🎬",
-            "My Alexa said 'I don't understand the question' 🔊",
-            "I'm currently dating my anxiety, it's exclusive 😰",
-            "My gym membership expires first, priorities 🏋️",
-            "My pillow said it would miss me too much 🛌",
-            "I'm waiting for the simulation to end first 🎮",
-            "My sourdough starter needs constant attention 🍞",
-            "I promised my VPN I'd keep things private 🔒",
-            "My calendar is booked until the heat death of the universe 📆"
+            "My cat said no 🐱 (and she's very judgmental)",
+            "I need to check my horoscope first 🔮 (Mercury is definitely in retrograde)",
+            "My WiFi is too slow for commitment 📶 (can't download a relationship at 2 bars)",
+            "My plants need me more 🌱 (they're very clingy)",
+            "I'm still recovering from 2020 📅 (aren't we all?)",
+            "My therapist said 'not yet' 🛋️ (she's expensive so I listen)",
+            "I promised my fridge I'd stay single 🧊 (it has commitment issues too)",
+            "My Netflix queue is too long 📺 (we're in a committed relationship)",
+            "I'm in a committed relationship with pizza 🍕 (it's never let me down)",
+            "My sleep schedule can't handle this 😴 (I need 10 hours to process emotions)",
+            "My ex is my alarm clock, it's complicated ⏰ (and loud)",
+            "I need to ask my mom... I'm 35 but still 👩 (she's always right)",
+            "My goldfish looked at me weird 🐠 (I respect its opinion)",
+            "Mercury is in retrograde, try again later 🪐 (blame the planets)",
+            "My coffee hasn't kicked in yet ☕ (I'm not responsible for pre-coffee decisions)",
+            "I'm saving myself for a zombie apocalypse partner 🧟 (they'll be more grateful)",
+            "My bank account said 'absolutely not' 💸 (it whispered it, but I heard)",
+            "I swiped left on commitment 📱 (my thumb has muscle memory)",
+            "My spirit animal is a commitment-phobe 🦋 (it flies away from feelings)",
+            "I need to finish this anime first 🎌 (86 episodes left, see you in 3 months)",
+            "My Roomba is my current soulmate 🤖 (it actually cleans up after me)",
+            "I'm already married... to my career 💼 (we have an open relationship with stress)",
+            "My plants would be jealous 🌿 (I already have 47 children)",
+            "I said 'maybe' to a different popup earlier 💻 (Windows update, very tempting)",
+            "My star sign is 'unavailable' ♈ (it's a rare sign, very exclusive)",
+            "I'm in an open relationship with my bed 🛏️ (it's very supportive)",
+            "My fridge magnets voted against it 🧲 (democracy hurts sometimes)",
+            "I need to consult my Magic 8-Ball 🎱 (it said 'ask again never')",
+            "My shadow said it's not ready 👤 (it's been following me for years, very clingy)",
+            "I'm still waiting for my Hogwarts letter 🦉 (owl mail is slow)",
+            "My Spotify playlist is my true love 🎵 (especially the sad ones at 2am)",
+            "I said I'd marry my student loans first 📚 (they're very demanding)",
+            "My houseplant collection is too demanding 🪴 (they die if I look at another human)",
+            "I'm emotionally unavailable until after brunch 🥞 (mimosas unlock my feelings)",
+            "My Uber rating is higher than my relationship potential 🚗 (4.92 stars, unbeatable)",
+            "I need to see how this season of my life ends first 🎬 (spoiler: probably alone)",
+            "My Alexa said 'I don't understand the question' 🔊 (she's my only honest friend)",
+            "I'm currently dating my anxiety, it's exclusive 😰 (very jealous, always around)",
+            "My gym membership expires first, priorities 🏋️ (I paid for a year, must use it)",
+            "My pillow said it would miss me too much 🛌 (it knows all my secrets)",
+            "I'm waiting for the simulation to end first 🎮 (glitch in the matrix)",
+            "My sourdough starter needs constant attention 🍞 (it's very high maintenance)",
+            "I promised my VPN I'd keep things private 🔒 (even from happiness)",
+            "My calendar is booked until the heat death of the universe 📆 (busy being busy)"
+        ];
+
+        const pleaTexts = [
+            "The 'No' button is feeling nervous...",
+            "The 'No' button is sweating profusely...",
+            "The 'No' button is considering therapy...",
+            "The 'No' button updated its resume...",
+            "The 'No' button is writing a goodbye letter...",
+            "The 'No' button is questioning its existence...",
+            "The 'No' button called its mom...",
+            "The 'No' button is learning to code (to escape)...",
+            "The 'No' button is updating its LinkedIn...",
+            "The 'No' button has accepted its fate...",
+            "The 'No' button is now a 'Maybe' button...",
+            "The 'No' button has retired. Long live 'Yes'!"
         ];
 
         let dodgeCount = 0;
         const noBtn = document.getElementById('noBtn');
         const excuseBubble = document.getElementById('excuseBubble');
         const dodgeCountEl = document.getElementById('dodgeCount');
+        const pleaText = document.getElementById('pleaText');
         const buttonArea = document.getElementById('buttonArea');
+        const loveMeter = document.getElementById('loveMeter');
+        const loveNote = document.getElementById('loveNote');
 
-        function dodgeNo(e) {
+        function handleTouchNo(e) {
             e.preventDefault();
             e.stopPropagation();
+            dodgeNo(e);
+        }
+
+        function dodgeNo(e) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
 
             dodgeCount++;
+            currentData.dodgeCount = dodgeCount;
             dodgeCountEl.textContent = dodgeCount;
 
-            // Show excuse bubble
+            const pleaIndex = Math.min(Math.floor(dodgeCount / 4), pleaTexts.length - 1);
+            pleaText.textContent = pleaTexts[pleaIndex];
+
+            const meterPercent = Math.min(5 + (dodgeCount * 4.5), 100);
+            loveMeter.style.width = meterPercent + '%';
+
+            if (dodgeCount === 5) loveNote.classList.add('show');
+
             const excuse = excuses[Math.floor(Math.random() * excuses.length)];
             excuseBubble.textContent = excuse;
 
             const rect = noBtn.getBoundingClientRect();
-            excuseBubble.style.left = (rect.left + rect.width / 2 - 125) + 'px';
-            excuseBubble.style.top = (rect.top - 60) + 'px';
+            const bubbleWidth = 260;
+            let bubbleLeft = rect.left + rect.width / 2 - bubbleWidth / 2;
+            let bubbleTop = rect.top - 70;
+            bubbleLeft = Math.max(10, Math.min(bubbleLeft, window.innerWidth - bubbleWidth - 10));
+            bubbleTop = Math.max(10, bubbleTop);
+            excuseBubble.style.left = bubbleLeft + 'px';
+            excuseBubble.style.top = bubbleTop + 'px';
             excuseBubble.classList.add('show');
+            setTimeout(() => excuseBubble.classList.remove('show'), 2500);
 
-            setTimeout(() => excuseBubble.classList.remove('show'), 2000);
-
-            // Move button to random position within button area
             const areaRect = buttonArea.getBoundingClientRect();
-            const maxX = areaRect.width - noBtn.offsetWidth;
-            const maxY = areaRect.height - noBtn.offsetHeight;
-
-            const newX = Math.random() * maxX;
-            const newY = Math.random() * maxY;
-
+            const maxX = Math.max(50, areaRect.width - noBtn.offsetWidth);
+            const maxY = Math.max(50, areaRect.height - noBtn.offsetHeight);
+            const isMobile = window.innerWidth <= 480;
+            const moveRange = isMobile ? 0.9 : 0.8;
+            const newX = (Math.random() - 0.5) * 2 * maxX * moveRange;
+            const newY = (Math.random() - 0.5) * 2 * maxY * moveRange;
             noBtn.style.transform = `translate(${newX}px, ${newY}px)`;
 
-            // Add sweat drop animation
-            const sweat = document.createElement('div');
-            sweat.className = 'sweat-drop';
-            sweat.textContent = '💦';
-            sweat.style.left = (rect.left + rect.width / 2) + 'px';
-            sweat.style.top = rect.top + 'px';
-            document.body.appendChild(sweat);
-            setTimeout(() => sweat.remove(), 1000);
+            document.getElementById('mainContainer').classList.add('shake');
+            setTimeout(() => document.getElementById('mainContainer').classList.remove('shake'), 500);
 
-            // Make Yes button bigger over time
+            for (let i = 0; i < (isMobile ? 2 : 3); i++) {
+                setTimeout(() => {
+                    const sweat = document.createElement('div');
+                    sweat.className = 'sweat-drop';
+                    sweat.textContent = ['💦', '😰', '💧'][i];
+                    sweat.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 40) + 'px';
+                    sweat.style.top = rect.top + 'px';
+                    document.body.appendChild(sweat);
+                    setTimeout(() => sweat.remove(), 1000);
+                }, i * 150);
+            }
+
+            const reactions = ['😱', '🏃', '💨', '🙈', '😅', '🤯'];
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const reaction = document.createElement('div');
+                    reaction.className = 'mini-reaction';
+                    reaction.textContent = reactions[Math.floor(Math.random() * reactions.length)];
+                    reaction.style.left = (rect.left + Math.random() * rect.width) + 'px';
+                    reaction.style.top = (rect.top + Math.random() * rect.height) + 'px';
+                    document.body.appendChild(reaction);
+                    setTimeout(() => reaction.remove(), 1500);
+                }, i * 100);
+            }
+
             const yesBtn = document.getElementById('yesBtn');
-            const scale = 1 + (dodgeCount * 0.15);
+            const scale = Math.min(1 + (dodgeCount * 0.12), 2.5);
             yesBtn.style.transform = `scale(${scale})`;
 
-            // Change button text occasionally
-            if (dodgeCount === 3) yesBtn.textContent = "YES! (Please?) 🥺";
-            if (dodgeCount === 6) yesBtn.textContent = "YES! (I'm begging) 🙏";
-            if (dodgeCount === 10) yesBtn.textContent = "YES! (My dignity is gone) 🤡";
-            if (dodgeCount === 15) yesBtn.textContent = "YES! (Accept your fate) 😈";
-            if (dodgeCount >= 20) yesBtn.textContent = "YES! (Resistance is futile) 🤖";
+            const yesTexts = [
+                { count: 3, text: "YES! (Please?) 🥺" },
+                { count: 6, text: "YES! (I'm begging) 🙏" },
+                { count: 10, text: "YES! (My dignity is gone) 🤡" },
+                { count: 15, text: "YES! (Accept your fate) 😈" },
+                { count: 20, text: "YES! (Resistance is futile) 🤖" },
+                { count: 25, text: "YES! (The button is scared) 😰" },
+                { count: 30, text: "YES! (Universe demands it) 🌌" },
+                { count: 40, text: "YES! (Even my code wants this) 💻" }
+            ];
+
+            for (const item of yesTexts) {
+                if (dodgeCount === item.count) {
+                    yesBtn.textContent = item.text;
+                    yesBtn.style.animation = 'none';
+                    yesBtn.offsetHeight;
+                    yesBtn.style.animation = 'popIn 0.5s ease';
+                }
+            }
+
+            const noScale = Math.max(0.7, 1 - (dodgeCount * 0.02));
+            noBtn.style.fontSize = `clamp(0.8rem, ${3.5 * noScale}vw, ${1.3 * noScale}rem)`;
+            noBtn.style.padding = `${14 * noScale}px ${36 * noScale}px`;
         }
 
+        // ===== CELEBRATION =====
         function sayYes() {
+            currentData.answer = 'yes';
+            currentData.answerTime = Date.now();
+            saveHistory();
+
             document.getElementById('celebration').classList.add('active');
+            document.body.style.overflow = 'hidden';
 
-            // Create confetti explosion
-            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#00d2d3', '#ff9f43'];
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#00d2d3', '#ff9f43', '#ff6b9d', '#a29bfe'];
 
-            for (let i = 0; i < 150; i++) {
+            for (let i = 0; i < 200; i++) {
                 setTimeout(() => {
                     const confetti = document.createElement('div');
                     confetti.className = 'confetti';
                     confetti.style.left = Math.random() * 100 + 'vw';
                     confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
                     confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
-                    confetti.style.width = (5 + Math.random() * 10) + 'px';
-                    confetti.style.height = (5 + Math.random() * 10) + 'px';
-                    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    confetti.style.width = (4 + Math.random() * 12) + 'px';
+                    confetti.style.height = (4 + Math.random() * 12) + 'px';
+                    confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
                     document.body.appendChild(confetti);
-
-                    setTimeout(() => confetti.remove(), 4000);
-                }, i * 20);
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 15);
             }
 
-            // Play a little "victory" text animation
+            function createFirework(x, y) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                document.body.appendChild(firework);
+                const particleCount = 20 + Math.random() * 20;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'firework-particle';
+                    particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    const angle = (Math.PI * 2 * i) / particleCount;
+                    const distance = 50 + Math.random() * 100;
+                    particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                    particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                    firework.appendChild(particle);
+                }
+                setTimeout(() => firework.remove(), 1000);
+            }
+
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    createFirework(
+                        50 + Math.random() * (window.innerWidth - 100),
+                        50 + Math.random() * (window.innerHeight / 2)
+                    );
+                }, 500 + i * 600);
+            }
+
             const celebration = document.getElementById('celebration');
+            const msgEl = celebration.querySelector('p');
             const messages = [
                 "🎉 CONGRATULATIONS! 🎉",
-                "You just signed up for...",
+                "You just said yes to...",
                 "...a lifetime of 'What do you want for dinner?' 🤔",
-                "...sharing a bathroom 🚽",
-                "...and pretending to like their cooking! 🍳",
+                "...sharing a bathroom (and pretending you don't hear things) 🚽",
+                "...and 'Does this make me look fat?' (The answer is always no) 👗",
                 "BUT ALSO... 💕",
-                "...unlimited cuddles! 🤗",
-                "...a built-in best friend! 👯",
-                "...and someone to blame when you fart! 💨",
-                "IT'S A WIN! 🏆"
+                "...unlimited foot rubs on demand! 🦶",
+                "...a built-in best friend who knows all your passwords! 👯",
+                "...someone to blame when YOU fart! 💨 (I'll take the fall, my love)",
+                "...a personal photographer for all your 'candid' shots! 📸",
+                "...and someone who thinks you're beautiful even with morning hair! 🌅",
+                "IT'S A WIN! 🏆 (For me, mostly. I hit the jackpot!)"
             ];
 
             let msgIndex = 0;
-            const msgEl = celebration.querySelector('p');
-
             setInterval(() => {
                 if (msgIndex < messages.length) {
-                    msgEl.innerHTML = messages[msgIndex] + '<br><small style="color:#868e96">(Wedding planning starts... never. Good luck!)</small>';
+                    msgEl.innerHTML = messages[msgIndex] + '<br><small style="color:#868e96;font-size:0.8em">(Wedding planning starts... when you stop panic-scrolling Pinterest)</small>';
                     msgIndex++;
                 }
-            }, 2000);
+            }, 2200);
+
+            document.getElementById('celebration').addEventListener('click', (e) => {
+                if (e.target.tagName !== 'BUTTON') {
+                    createFirework(e.clientX, e.clientY);
+                }
+            });
         }
 
-        // Make No button extra annoying on mobile (touch)
-        noBtn.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            dodgeNo(e);
+        // ===== MOBILE FIXES =====
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) e.preventDefault();
+            lastTouchEnd = now;
+        }, false);
+
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => { noBtn.style.transform = 'translate(0, 0)'; }, 300);
         });
+
+        // ===== INIT =====
+        loadSetup();
     </script>
 </body>
 
